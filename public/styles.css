@@ -1,0 +1,161 @@
+:root {
+  --bg: #f4f7f4;          /* soft green-tinted off-white */
+  --surface: #ffffff;     /* cards, header, output box */
+  --text: #1d2a24;        /* deep green-black, easier on the eyes than pure black */
+  --muted: #5a6b62;       /* secondary text */
+  --border: #d8e2db;      /* light sage */
+  --accent: #2f6f4f;      /* forest green for buttons and focus rings */
+  --accent-text: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121815;
+    --surface: #1a221e;
+    --text: #e6eee9;
+    --muted: #9bada3;
+    --border: #2a3630;
+    --accent: #7fc29b;    /* lighter mint so it stands out on dark */
+    --accent-text: #0f1a14;
+  }
+}
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    font-family: "Montserrat", Helvetica, sans-serif;
+}
+h1, h2, h3, h4 {
+    font-family: "Patrick Hand SC", serif;
+}
+button {
+    width: fit-content;
+    border: none;
+    border-radius: 10px;
+    padding: 0.5rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+    background-color: var(--accent);
+    color: var(--accent-text);
+    font-weight: 500;
+}
+*:hover {
+    cursor: pointer;
+}
+button:hover {
+    background-color: var(--border);
+}
+body {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    background-color: var(--bg);
+    color: var(--text);
+    
+}
+#alarmBtn {
+      position: relative;
+      overflow: hidden;
+      padding: 0.9rem 1.25rem;
+      min-width: fit-content;
+      font: inherit;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      -webkit-touch-callout: none;
+    }
+#alarmBtn .fill {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background-color: var(--accent);
+    color: var(--accent-text);
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 0.25s ease-out;   /* quick drain when released early */
+    pointer-events: none;
+}
+#alarmBtn .label {
+    position: relative;
+    display: block;
+}
+#alarmBtn.holding .fill {
+      clip-path: inset(0 0 0 0);
+      transition: clip-path var(--hold-ms) linear;
+}
+#alarmBtn.done .fill {
+      clip-path: inset(0 0 0 0);
+      transition: none;
+    }
+    
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+button > span {
+    font-size: 1.5rem;
+}
+main {
+    width: 100%;
+    height: 50%;
+    padding-top: 1rem;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+}
+#mainH1 {
+    font-size: 3rem;
+}
+form {
+    display: flex;
+    flex-direction: column;
+}
+input {
+    background-color: var(--text);
+    border: none;
+    padding: 0.5rem;
+    border-radius: 10px;
+}
+#pinForm {
+    margin-top: 2rem;
+}
+
+svg { 
+    display: block; 
+    width: 100%; 
+    height: 200px; 
+}
+.graphCover {
+    position: absolute;
+    right: 0;
+    width: 100%;
+    height: 200px;
+    background-color: var(--bg);
+    transition: all ease-in-out 3s;
+    transform-origin: right center;   /* was "right center" */
+    transform: scaleX(1);
+}
+.removed {
+    transform: scaleX(0);
+}
+  .dot {
+    fill: var(--accent);
+    animation: float var(--dur, 3s) 
+    ease-in-out var(--delay, 0s) 
+    infinite alternate;
+      transition: translate 0.3s ease-out;
+  }
+
+  @keyframes float {
+    from { transform: translateY(-3px); }
+    to   { transform: translateY(3px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dot { animation: none; }
+  }
